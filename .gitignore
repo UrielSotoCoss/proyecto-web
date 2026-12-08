@@ -1,0 +1,9 @@
+# Ignorar archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Ignorar configuraciones personales de VS Code que no quieras compartir
+# (Opcional, si prefieres no versionar toda la carpeta .vscode/)
+# .vscode/*
+# !.vscode/settings.json
+# !.vscode/extensions.json

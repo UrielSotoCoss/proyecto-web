@@ -1,0 +1,575 @@
+ 
+:root{
+  /* Inteligencia Artificial — violeta */
+  --ia:            #7c3aed;
+  --ia-oscuro:     #5b21b6;
+  --ia-fondo:      #f5f3ff;
+  --ia-borde:      #ddd6fe;
+
+  /* Energías Renovables — verde */
+  --energia:       #15803d;
+  --energia-oscuro:#14532d;
+  --energia-fondo: #f0fdf4;
+  --energia-borde: #bbf7d0;
+
+  /* Computación Cuántica — cian */
+  --cuantica:      #0e7490;
+  --cuantica-oscuro:#155e75;
+  --cuantica-fondo:#ecfeff;
+  --cuantica-borde:#a5f3fc;
+
+  /* Neutros */
+  --tinta:         #0f172a;
+  --tinta-suave:   #475569;
+  --tinta-tenue:   #64748b;
+  --linea:         #e2e8f0;
+  --papel:         #ffffff;
+
+  --radio: 16px;
+  --sombra-hover: 0 16px 34px -18px rgba(15,23,42,.45);
+  --t: .28s cubic-bezier(.4,0,.2,1);
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--tinta);
+  background: #fbfcfe;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,h2,h3{ letter-spacing:-.02em; }
+
+/* Vínculos genéricos con transición de estado */
+a{
+  color: var(--ia);
+  text-decoration: none;
+  transition: color var(--t) , background-color var(--t), border-color var(--t), opacity var(--t);
+}
+
+/* Accesibilidad: foco visible y consistente */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible{
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Enlace "saltar al contenido" */
+.saltar{
+  position:absolute; left:-9999px; top:0; z-index:2000;
+  background: var(--tinta); color:#fff; padding:.7rem 1.1rem;
+  border-radius:0 0 10px 0; font-weight:600;
+}
+.saltar:focus{ left:0; }
+
+/* =========================================================
+   3. BARRA DE NAVEGACIÓN
+   ========================================================= */
+.barra{
+  background: rgba(15,23,42,.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding-block: .55rem;
+}
+.navbar-brand{
+  font-weight: 800;
+  font-size: 1.18rem;
+  letter-spacing:-.03em;
+  color:#fff !important;
+}
+.navbar-brand .punto{ color:#a78bfa; }
+
+.barra .nav-link{
+  position: relative;
+  color: #cbd5e1;
+  font-weight: 500;
+  font-size: .94rem;
+  padding: .5rem .85rem;
+  transition: color var(--t);
+}
+.barra .nav-link:hover,
+.barra .nav-link:focus-visible{ color:#fff; }
+
+/* Subrayado animado: crece desde la izquierda */
+.barra .nav-link::after{
+  content:"";
+  position:absolute;
+  left:.85rem; right:.85rem; bottom:.18rem;
+  height:2px;
+  border-radius:2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .32s cubic-bezier(.4,0,.2,1);
+}
+.barra .nav-link:hover::after,
+.barra .nav-link:focus-visible::after,
+.barra .nav-link.activo::after{ transform: scaleX(1); }
+
+.barra .nav-link.activo{ color:#fff; }
+
+.navbar-toggler{ border-color: rgba(255,255,255,.25); }
+.navbar-toggler:focus{ box-shadow:none; }
+
+/* =========================================================
+   4. HERO
+   ========================================================= */
+.hero{
+  background:
+     radial-gradient(900px 420px at 88% -10%, rgba(124,58,237,.38), transparent 65%),
+     radial-gradient(700px 400px at 5% 110%, rgba(14,116,144,.38), transparent 65%),
+     #0b1220;
+  color:#fff;
+  padding: clamp(2.6rem, 6vw, 5rem) 0;
+}
+.hero-etiqueta{
+  display:inline-block;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#a5b4fc;
+  border:1px solid rgba(165,180,252,.35);
+  border-radius:999px;
+  padding:.35rem .85rem;
+  margin-bottom:1.1rem;
+}
+.hero-titulo{
+  font-size: clamp(2rem, 4.6vw, 3.15rem);
+  font-weight:800;
+  line-height:1.08;
+  margin-bottom:1rem;
+}
+.hero-texto{
+  color:#cbd5e1;
+  font-size:1.06rem;
+  max-width: 46ch;
+  margin-bottom:1.6rem;
+}
+
+/* Botones con transición */
+.btn-hero,
+.btn-hero-ghost{
+  font-weight:600;
+  border-radius:999px;
+  padding:.68rem 1.5rem;
+  border:2px solid transparent;
+  transition: transform var(--t), background-color var(--t), color var(--t), border-color var(--t), box-shadow var(--t);
+}
+.btn-hero{
+  background:#fff; color:#0b1220;
+}
+.btn-hero:hover,
+.btn-hero:focus-visible{
+  background:#ede9fe; color: var(--ia-oscuro);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -12px rgba(167,139,250,.9);
+}
+.btn-hero-ghost{
+  background: transparent; color:#fff;
+  border-color: rgba(255,255,255,.35);
+}
+.btn-hero-ghost:hover,
+.btn-hero-ghost:focus-visible{
+  background: rgba(255,255,255,.1);
+  border-color:#fff;
+  transform: translateY(-2px);
+}
+
+/* Chips de categorías: refuerzan la paleta cromática */
+.hero-chips{
+  list-style:none; padding:0; margin:1.8rem 0 0;
+  display:flex; flex-wrap:wrap; gap:.5rem;
+}
+.hero-chips li{
+  font-size:.78rem; font-weight:600;
+  padding:.32rem .8rem;
+  border-radius:999px;
+  border:1px solid currentColor;
+  transition: background-color var(--t), color var(--t);
+}
+.chip-ia{ color:#c4b5fd; }
+.chip-ia:hover{ background:#7c3aed; color:#fff; }
+.chip-energia{ color:#86efac; }
+.chip-energia:hover{ background:#15803d; color:#fff; }
+.chip-cuantica{ color:#67e8f9; }
+.chip-cuantica:hover{ background:#0e7490; color:#fff; }
+
+.hero-img{
+  width:100%;
+  height:auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.9);
+  display:block;
+}
+
+/* =========================================================
+   5. SECCIONES TEMÁTICAS
+   Fondo tenue + borde izquierdo grueso + borde suave
+   ========================================================= */
+.seccion{
+  --acento: var(--ia);
+  --acento-oscuro: var(--ia-oscuro);
+  --fondo-seccion: var(--ia-fondo);
+  --borde-seccion: var(--ia-borde);
+
+  background: var(--fondo-seccion);
+  border: 1px solid var(--borde-seccion);
+  border-left: 6px solid var(--acento);
+  border-radius: var(--radio);
+  padding: 1.5rem 1.4rem 1.35rem;
+  margin-bottom: 1.75rem;
+  scroll-margin-top: 92px;
+  transition: box-shadow var(--t), border-color var(--t);
+}
+.seccion:hover{
+  box-shadow: 0 18px 40px -30px rgba(15,23,42,.6);
+}
+
+/* Modificadores por rama científica */
+.seccion--ia{
+  --acento: var(--ia);
+  --acento-oscuro: var(--ia-oscuro);
+  --fondo-seccion: var(--ia-fondo);
+  --borde-seccion: var(--ia-borde);
+}
+.seccion--energia{
+  --acento: var(--energia);
+  --acento-oscuro: var(--energia-oscuro);
+  --fondo-seccion: var(--energia-fondo);
+  --borde-seccion: var(--energia-borde);
+}
+.seccion--cuantica{
+  --acento: var(--cuantica);
+  --acento-oscuro: var(--cuantica-oscuro);
+  --fondo-seccion: var(--cuantica-fondo);
+  --borde-seccion: var(--cuantica-borde);
+}
+
+.seccion-cabecera{
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  flex-wrap:wrap;
+  margin-bottom:1.15rem;
+}
+.seccion-cabecera h2{
+  font-size:1.24rem;
+  font-weight:800;
+  margin:0;
+  color: var(--tinta);
+}
+.seccion-punto{
+  width:12px; height:12px;
+  border-radius:50%;
+  background: var(--acento);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 18%, transparent);
+  flex:none;
+}
+.seccion-cabecera .enlace-flecha{ margin-left:auto; }
+
+/* =========================================================
+   6. TARJETAS DE NOTICIA
+   ========================================================= */
+.tarjeta{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  background: var(--papel);
+  border: 1px solid var(--borde-seccion);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+}
+.tarjeta:hover,
+.tarjeta:focus-within{
+  transform: translateY(-5px);
+  border-color: var(--acento);
+  box-shadow: var(--sombra-hover);
+}
+
+.tarjeta-imagen{
+  display:block;
+  overflow:hidden;
+  background: var(--fondo-seccion);
+}
+.tarjeta-imagen img{
+  width:100%;
+  height:auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display:block;
+  transition: transform .45s cubic-bezier(.4,0,.2,1);
+}
+.tarjeta:hover .tarjeta-imagen img,
+.tarjeta:focus-within .tarjeta-imagen img{ transform: scale(1.06); }
+
+.tarjeta-cuerpo{
+  padding: 1rem 1.05rem 1.15rem;
+  display:flex;
+  flex-direction:column;
+  gap:.55rem;
+  flex:1;
+}
+
+.etiqueta{
+  align-self:flex-start;
+  font-size:.68rem;
+  font-weight:800;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  color:#fff;
+  background: var(--acento);
+  padding:.28rem .62rem;
+  border-radius:999px;
+}
+
+.titular{
+  font-size:1.02rem;
+  font-weight:700;
+  line-height:1.32;
+  margin:0;
+}
+.titular a{
+  color: var(--tinta);
+  transition: color var(--t);
+}
+.titular a:hover,
+.titular a:focus-visible{ color: var(--acento); }
+
+.resumen{
+  font-size:.875rem;
+  line-height:1.55;
+  color: var(--tinta-suave);
+  margin:0;
+  flex:1;
+}
+
+/* Enlace con flecha animada */
+.enlace-flecha{
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  font-size:.845rem;
+  font-weight:700;
+  color: var(--acento);
+  transition: color var(--t), gap var(--t);
+}
+.enlace-flecha::after{
+  content:"→";
+  transition: transform var(--t);
+}
+.enlace-flecha:hover,
+.enlace-flecha:focus-visible{
+  color: var(--acento-oscuro);
+  gap:.7rem;
+}
+.enlace-flecha:hover::after{ transform: translateX(2px); }
+
+/* =========================================================
+   7. DATO DESTACADO (fondo y borde diferenciados)
+   ========================================================= */
+.dato{
+  margin: 1rem 0 0;
+  padding: .9rem 1.05rem;
+  border-radius: 12px;
+  border: 1.5px dashed var(--acento);
+  background: rgba(255,255,255,.7);
+  font-size: .86rem;
+  line-height:1.55;
+  color: var(--tinta-suave);
+}
+.dato strong{
+  color: var(--acento-oscuro);
+  font-weight:800;
+}
+
+/* =========================================================
+   8. COLUMNA LATERAL
+   ========================================================= */
+.aside-sticky{
+  position: sticky;
+  top: 88px;
+}
+
+.panel{
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  padding: 1.25rem 1.2rem;
+  margin-bottom: 1.25rem;
+  transition: box-shadow var(--t), border-color var(--t);
+}
+.panel:hover{ box-shadow: 0 16px 36px -28px rgba(15,23,42,.7); }
+
+.panel-titulo{
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color: var(--tinta-tenue);
+  margin: 0 0 1rem;
+  padding-bottom:.65rem;
+  border-bottom:2px solid var(--linea);
+}
+
+/* Ranking "Lo más leído" */
+.lista-ranking{
+  list-style:none;
+  counter-reset: ranking;
+  padding:0; margin:0;
+}
+.lista-ranking li{ counter-increment: ranking; }
+.lista-ranking li + li{ border-top:1px solid var(--linea); }
+
+.lista-ranking a{
+  display:flex;
+  gap:.75rem;
+  align-items:flex-start;
+  padding:.72rem 0;
+  font-size:.875rem;
+  font-weight:600;
+  line-height:1.4;
+  color: var(--tinta);
+  transition: color var(--t), padding-left var(--t);
+}
+.lista-ranking a::before{
+  content: counter(ranking, decimal-leading-zero);
+  font-size:.78rem;
+  font-weight:800;
+  color: var(--ia);
+  flex:none;
+  padding-top:.1rem;
+  transition: color var(--t);
+}
+.lista-ranking a:hover,
+.lista-ranking a:focus-visible{
+  color: var(--ia);
+  padding-left: .35rem;
+}
+
+/* Panel del boletín */
+.panel--boletin{
+  background: linear-gradient(160deg, #0f172a, #1e1b4b 70%);
+  border-color: transparent;
+  color:#e2e8f0;
+}
+.panel--boletin .panel-titulo{
+  color:#a5b4fc;
+  border-bottom-color: rgba(255,255,255,.14);
+}
+.panel--boletin p{
+  font-size:.87rem;
+  color:#cbd5e1;
+  line-height:1.55;
+}
+.campo-boletin{
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.07);
+  color:#fff;
+  font-size:.88rem;
+  padding:.62rem .8rem;
+  transition: border-color var(--t), background-color var(--t);
+}
+.campo-boletin::placeholder{ color:#94a3b8; }
+.campo-boletin:focus{
+  background: rgba(255,255,255,.12);
+  border-color:#a78bfa;
+  color:#fff;
+  box-shadow:none;
+}
+.btn-boletin{
+  background:#7c3aed;
+  color:#fff;
+  font-weight:700;
+  font-size:.88rem;
+  border:none;
+  border-radius:10px;
+  padding:.62rem .9rem;
+  transition: background-color var(--t), transform var(--t);
+}
+.btn-boletin:hover,
+.btn-boletin:focus-visible{
+  background:#6d28d9;
+  transform: translateY(-1px);
+  color:#fff;
+}
+.nota-legal{
+  font-size:.72rem !important;
+  color:#94a3b8 !important;
+  margin-top:.7rem;
+}
+
+/* =========================================================
+   9. PIE DE PÁGINA
+   ========================================================= */
+.pie{
+  background:#0b1220;
+  color:#94a3b8;
+  padding: 3rem 0 1.6rem;
+  margin-top: 2.5rem;
+}
+.pie-titulo{
+  font-size:.76rem;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:#e2e8f0;
+  margin-bottom:.95rem;
+}
+.pie ul{ list-style:none; padding:0; margin:0; }
+.pie li{ margin-bottom:.5rem; }
+.pie a{
+  display:inline-block;
+  color:#94a3b8;
+  font-size:.875rem;
+  transition: color var(--t), padding-left var(--t);
+}
+.pie a:hover,
+.pie a:focus-visible{
+  color:#fff;
+  padding-left:.4rem;
+}
+.pie-marca{
+  font-weight:800;
+  font-size:1.1rem;
+  color:#fff;
+  letter-spacing:-.03em;
+}
+.pie-marca .punto{ color:#a78bfa; }
+.pie-legal{
+  border-top:1px solid rgba(255,255,255,.08);
+  margin-top:2.2rem;
+  padding-top:1.2rem;
+  font-size:.8rem;
+  color:#64748b;
+}
+
+/* =========================================================
+   10. RESPONSIVE Y PREFERENCIAS DEL USUARIO
+   ========================================================= */
+@media (max-width: 991.98px){
+  .aside-sticky{ position: static; }
+}
+@media (max-width: 575.98px){
+  .seccion{ padding: 1.15rem 1rem 1rem; }
+  .hero-chips{ margin-top:1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *, *::before, *::after{
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
